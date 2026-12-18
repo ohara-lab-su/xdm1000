@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """auto_range=False は直前の手動レンジを必要とすることを確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show, measure_single
 

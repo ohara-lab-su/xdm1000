@@ -4,7 +4,6 @@
 これらは現在の ctrl API では set_range() を使わず、mode を設定して測定する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show, measure_single
 

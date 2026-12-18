@@ -5,7 +5,6 @@ SCPI manual の CONFigure:VOLTage:DC のレンジ指定例に合わせる。
 実信号が各レンジを超えないことを確認してから実行する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

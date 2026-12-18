@@ -1,5 +1,42 @@
 # Changelog
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/xdm1000/blob/main/CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/xdm1000/blob/main/CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fxdm1000-181717?logo=github)](https://github.com/ohara-lab-su/xdm1000/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/en/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
+
+## v0.2.11
+
+- Installing the package now also installs `device-proxy-factory>=0.0.1`.
+  The Python minimum remains 3.7. Existing measurement calls and settings
+  require no changes.
+- Added supported models and documentation links to the package metadata.
+  Updated the README example to use `set_mode()` and `meas()` for DC voltage.
+- Removed unnecessary postponed annotations from the client examples.
+
+## v0.2.10
+
+- Published English and Japanese READMEs and manuals.
+
+## v0.2.9
+
+- Corrected README language links to point to the xdm1000 repository.
+
+## v0.2.8
+
+- Documented when response validation can fail for dictionary results.
+
+## v0.2.7
+
+- Renamed the distribution to `xdm1000-py` and updated DeviceProxy and client
+  type information.
+
+## v0.2.6
+
+- Updated dependency names to `xlogger-py` and `ese774-frame`.
+
 ## v0.2.5
 
 Fixed an issue where the `device_class` registered with `DeviceProxy()` did not reference the `.pyi` type stubs, preventing editor autocompletion from working correctly.

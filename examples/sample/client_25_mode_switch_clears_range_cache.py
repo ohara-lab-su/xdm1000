@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """set_mode() が range_value と auto_range のキャッシュを無効化することを確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show
 

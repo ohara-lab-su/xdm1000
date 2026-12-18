@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """meas_continue(wait=...) が連続測定開始前待機として動作することを確認する。"""
 
-from __future__ import annotations
 
 import time
 
