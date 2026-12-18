@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """set_continue_count() による連続測定を確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import (
     make_dmm,

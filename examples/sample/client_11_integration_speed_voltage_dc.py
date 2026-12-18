@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """integration_speed F/M/S が DC 電圧測定に反映されることを確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

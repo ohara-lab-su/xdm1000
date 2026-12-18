@@ -5,7 +5,6 @@
 入力信号が XDM1000 の周波数測定範囲内であることを確認してから実行する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show, measure_single
 

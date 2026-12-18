@@ -4,7 +4,6 @@
 このサンプルは装置を危険な状態にしないソフトウェア検証である。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show
 

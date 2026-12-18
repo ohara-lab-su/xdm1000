@@ -6,7 +6,6 @@
 RUN_CURRENT_TESTS = True に変更する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

@@ -1,5 +1,40 @@
 # Changelog
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/xdm1000/blob/main/CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/xdm1000/blob/main/CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fxdm1000-181717?logo=github)](https://github.com/ohara-lab-su/xdm1000/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
+
+## v0.2.11
+
+- 通常のインストールで `device-proxy-factory>=0.0.1` も導入されます。
+  Python の下限は 3.7 のままで、測定 API や設定の変更は不要です。
+- 配布ページに対象機種と資料へのリンクを追加し、README の直流電圧測定例を
+  現行の `set_mode()` と `meas()` に合わせました。
+- クライアント例で不要な型注釈の遅延評価を外しました。
+
+## v0.2.10
+
+- 英語と日本語の README とマニュアルを整備しました。
+
+## v0.2.9
+
+- README の言語リンクの参照先を xdm1000 リポジトリに修正しました。
+
+## v0.2.8
+
+- 辞書を返す API で応答の検証に失敗する条件を README に追記しました。
+
+## v0.2.7
+
+- 配布名を `xdm1000-py` に変更し、DeviceProxy とクライアントの型情報を更新しました。
+
+## v0.2.6
+
+- 依存パッケージの配布名を `xlogger-py` と `ese774-frame` に揃えました。
+
 ## v0.2.5
 
 DeviceProxy() で登録した device_class が pyi を参照しないために、

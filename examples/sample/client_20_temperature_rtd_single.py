@@ -5,7 +5,6 @@
 測定器側の既定または直前設定に従う。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, show, measure_single
 

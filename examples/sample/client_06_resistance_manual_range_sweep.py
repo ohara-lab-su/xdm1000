@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """2 線式抵抗レンジを切り替えながら 1 回ずつ測定する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

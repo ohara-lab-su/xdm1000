@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """連続測定後の get_result(clear=True) を確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, wait_job_and_get_result, show
 

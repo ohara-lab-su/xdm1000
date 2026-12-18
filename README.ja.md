@@ -13,19 +13,20 @@ SCPI ドライバを直接公開しない。
 
 サーバー側で実体化される制御クラスは `Xdm1000Ctrl` である。
 
----
+## インストール
 
-# 必要なもの
+```bash
+pip install xdm1000-py
+```
 
-- [ese774_frame](https://github.com/ohara-lab-su/ese774_frame): スサノオプロジェクトで作成したフレーム
-- [x_logger](https://github.com/ohara-lab-su/x_logger): ローガーならば何でも構わないが、スサノオプロジェクトのロガーを推奨する
+[セットアップ](https://ohara-lab-su.github.io/xdm1000/ja/#setup)
 
 ---
 
 # xdm1000 制御の基本構成
 
 ```text
-xdm1000/server_fastapi/
+xdm1000/
 ├── xdm1000_ctrl.py
 ├── xdm1000_scpi.py
 └── xdm1000_worker.py:
@@ -75,7 +76,7 @@ xdm1000/server_fastapi/
 測定結果のように dict をそのまま返す API では `response_model=None` を用いる。
 ese774_frame 側では戻り値を `value` に包む処理が存在するため、`DictResponse` を指定すると FastAPI の response validation
 で失敗する場合がある。
-そのため、`meas_one_shot()` などの dict 返却 API は `response_model=None` とする。
+そのため、`meas()` などの dict 返却 API は `response_model=None` とする。
 
 ---
 
@@ -195,26 +196,26 @@ if __name__ == "__main__":
 
 # クライアント測定
 
-代表的なクライアント測定例は `examples/client_meas_volt.py` である。
+同じ PC のポート 8000 でサーバーが起動済みのとき、直流電圧をオートレンジで1回測定します。
 
 ```python
-#!/usr/bin/env python3
-"""XDM1000 電圧測定サンプル"""
+import logging
 
-from xdm1000.server_fastapi.clients.sync_xdm1000_client import SyncXdm1000Client
+from x_logger import XLogger
+from xdm1000.server_fastapi import DeviceProxy
 
-HOST = "127.0.0.1"
-PORT = 8000
-
-
-def main():
-    dmm = SyncXdm1000Client(HOST, PORT)
-
-    print(dmm.meas_one_shot("voltage_dc"))
-
-
-if __name__ == "__main__":
-    main()
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logger = XLogger(log_level="info", logger_name="device_client")
+dmm = DeviceProxy(
+    "Xdm1000Ctrl",
+    server_host="127.0.0.1",
+    server_port=8000,
+    async_mode=False,
+    logger=logger,
+)
+dmm.set_mode("voltage_dc")
+dmm.set_auto_range(True)
+logger.info(f"DC voltage result: {dmm.meas()}")
 ```
 
 ---
@@ -230,9 +231,9 @@ POST /instance/xdm1000/<api_name>
 例
 
 ```text
-POST /instance/xdm1000/meas_one_shot
+POST /instance/xdm1000/meas
 POST /instance/xdm1000/get_state
-POST /instance/xdm1000/start_continuous_meas
+POST /instance/xdm1000/meas_continue
 ```
 
 ---

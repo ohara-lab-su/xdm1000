@@ -5,7 +5,6 @@ SCPI manual の CONFigure:VOLTage:AC のレンジ指定例に合わせる。
 AC 電圧入力が安全範囲内であることを確認してから実行する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

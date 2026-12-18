@@ -13,20 +13,20 @@ The SCPI driver is not exposed directly.
 
 The control class instantiated on the server is `Xdm1000Ctrl`.
 
----
+## Installation
 
-# Requirements
+```bash
+pip install xdm1000-py
+```
 
-- [ese774_frame](https://github.com/ohara-lab-su/ese774_frame): A framework developed for the Susanoo Project.
-- [x_logger](https://github.com/ohara-lab-su/x_logger): Any logger may be used, but the logger developed for the Susanoo
-  Project is recommended.
+[Setup](https://ohara-lab-su.github.io/xdm1000/en/#setup)
 
 ---
 
 # Basic Structure of XDM1000 Control
 
 ```text
-xdm1000/server_fastapi/
+xdm1000/
 ├── xdm1000_ctrl.py
 ├── xdm1000_scpi.py
 └── xdm1000_worker.py:
@@ -76,7 +76,7 @@ Low-level SCPI APIs are not exposed.
 Use `response_model=None` for APIs that directly return a dictionary, such as measurement results.
 Because ese774_frame includes logic that wraps return values in `value`, specifying `DictResponse` may cause FastAPI
 response validation to fail.
-Therefore, APIs returning dictionaries, such as `meas_one_shot()`, should use `response_model=None`.
+Therefore, APIs returning dictionaries, such as `meas()`, should use `response_model=None`.
 
 ---
 
@@ -196,26 +196,27 @@ if __name__ == "__main__":
 
 # Client Measurement
 
-A representative client measurement example is `examples/client_meas_volt.py`.
+With the server running locally on port 8000, take one DC voltage reading
+using automatic range selection.
 
 ```python
-#!/usr/bin/env python3
-"""Example of measuring voltage with the XDM1000."""
+import logging
 
-from xdm1000.server_fastapi.clients.sync_xdm1000_client import SyncXdm1000Client
+from x_logger import XLogger
+from xdm1000.server_fastapi import DeviceProxy
 
-HOST = "127.0.0.1"
-PORT = 8000
-
-
-def main():
-    dmm = SyncXdm1000Client(HOST, PORT)
-
-    print(dmm.meas_one_shot("voltage_dc"))
-
-
-if __name__ == "__main__":
-    main()
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logger = XLogger(log_level="info", logger_name="device_client")
+dmm = DeviceProxy(
+    "Xdm1000Ctrl",
+    server_host="127.0.0.1",
+    server_port=8000,
+    async_mode=False,
+    logger=logger,
+)
+dmm.set_mode("voltage_dc")
+dmm.set_auto_range(True)
+logger.info(f"DC voltage result: {dmm.meas()}")
 ```
 
 ---
@@ -231,9 +232,9 @@ POST /instance/xdm1000/<api_name>
 Examples:
 
 ```text
-POST /instance/xdm1000/meas_one_shot
+POST /instance/xdm1000/meas
 POST /instance/xdm1000/get_state
-POST /instance/xdm1000/start_continuous_meas
+POST /instance/xdm1000/meas_continue
 ```
 
 ---

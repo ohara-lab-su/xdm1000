@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """set_continue_interval() の時間間隔が結果に反映されることを確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import (
     make_dmm,

@@ -5,7 +5,6 @@ SCPI manual では 4 線式抵抗の最大レンジは 50 kΩ とされている
 500 Ω, 5 kΩ, 50 kΩ のみを確認する。
 """
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, measure_single, show
 

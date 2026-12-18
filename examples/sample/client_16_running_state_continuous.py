@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """meas_continue() 開始後の is_running() と get_state() を確認する。"""
 
-from __future__ import annotations
 
 from xdm1000_client_test_common import make_dmm, configure_single, wait_job_and_get_result, show, sleep_briefly
 
