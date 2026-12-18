@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """XDM1000 用 sync client である。"""
 
-from __future__ import annotations
 
 from typing import Any, Optional
 
