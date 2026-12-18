@@ -7,6 +7,14 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.2.13
+
+- Removed postponed annotations from seven files in `try/test_local` and
+  `try/test_server`. Both copies of `XDM1241.meas()` now use
+  `typing.Tuple[float, float]` in place of `tuple[float, float]` so Python 3.7
+  and 3.8 can evaluate the return annotation. The package's measurement API
+  and dependencies are unchanged.
+
 ## v0.2.12
 
 - Removed the unused `from __future__ import annotations` statement from

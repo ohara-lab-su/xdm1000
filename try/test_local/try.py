@@ -16,10 +16,9 @@ XDM1041/XDM2041 用として公開されている XDM1000 Series Programming Man
     python xdm1241_scpi.py COM3
 """
 
-from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Union
+from typing import Optional, Union, Tuple
 import sys
 import time
 
@@ -307,7 +306,7 @@ class XDM1241:
         """MEAS? の応答を文字列のまま返す。副表示ありの場合はカンマ区切りで返る。"""
         return self.query("MEAS?")
 
-    def meas(self) -> Union[float, tuple[float, float]]:
+    def meas(self) -> Union[float, Tuple[float, float]]:
         """MEAS? の応答を数値化して返す。副表示ありの場合は 2 要素 tuple を返す。"""
         raw = self.meas_raw()
         values = [float(v.strip()) for v in raw.split(",")]

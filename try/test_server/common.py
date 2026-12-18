@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """XDM1000 FastAPI 用 Pydantic model 群である。"""
 
-from __future__ import annotations
 
 from typing import Optional, Tuple, Union
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """XDM1000 FastAPI 透過 API spec である。"""
 
-from __future__ import annotations
 
 from ese774_frame.models.api_spec import ApiSpec
 

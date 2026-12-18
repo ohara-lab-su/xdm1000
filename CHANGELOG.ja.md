@@ -7,6 +7,13 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
+## v0.2.13
+
+- `try/test_local` と `try/test_server` の計7ファイルで型注釈の遅延評価を外しました。
+  Python 3.7 と 3.8 でも戻り値の型を評価できるよう、両方の `XDM1241.meas()` で
+  `tuple[float, float]` を `typing.Tuple[float, float]` に変更しました。
+  配布パッケージの測定 API と依存条件に変更はありません。
+
 ## v0.2.12
 
 - 25 件のクライアント例が読み込む `xdm1000_client_test_common.py` からも、
