@@ -7,6 +7,12 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
+## v0.2.12
+
+- 25 件のクライアント例が読み込む `xdm1000_client_test_common.py` からも、
+  不要な `from __future__ import annotations` を削除しました。
+  測定 API、依存パッケージ、Python の下限（3.7）に変更はありません。
+
 ## v0.2.11
 
 - 通常のインストールで `device-proxy-factory>=0.0.1` も導入されます。
