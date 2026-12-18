@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """XDM1000 ctrl sync test 共通関数"""
 
-from __future__ import annotations
 
 import pprint
 import time
