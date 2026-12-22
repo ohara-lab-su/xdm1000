@@ -19,7 +19,7 @@ dependencies = [
     #"x_logger",
     "xlogger-py",
     "ese774-frame",
-    "device-proxy-factory>=0.0.1",
+    "device-proxy-factory>=0.0.2",
     #
     "setuptools",
     "python-dotenv",

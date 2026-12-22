@@ -13,6 +13,10 @@
   インストールした配布物の版を取得できる。版番号は pyproject.toml で管理する。
   <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
 
+- 既存の機器の DeviceProxy 登録から共通 Factory の型を更新できる。
+  `install-pyi.py` はモジュールとしてもファイルとしても起動できる。
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.2.13
 
 - `try/test_local` と `try/test_server` の計7ファイルで型注釈の遅延評価を外しました。
