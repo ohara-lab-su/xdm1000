@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """4 線式抵抗レンジを切り替えながら 1 回ずつ測定する。
 
 SCPI manual では 4 線式抵抗の最大レンジは 50 kΩ とされているため、

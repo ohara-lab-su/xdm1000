@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """RTD 温度測定を 1 回行う。
 
 現在の ctrl API では RTD 種別を指定する API はない。

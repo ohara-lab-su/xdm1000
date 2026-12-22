@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """ダイオード測定と導通測定を 1 回ずつ行う。
 
 これらは現在の ctrl API では set_range() を使わず、mode を設定して測定する。

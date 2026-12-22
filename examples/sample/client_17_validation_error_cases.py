@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """不正パラメータが例外になることを確認する。
 
 このサンプルは装置を危険な状態にしないソフトウェア検証である。
