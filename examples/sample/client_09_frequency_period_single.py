@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """周波数と周期を 1 回ずつ測定する。
 
 周波数/周期は現在の ctrl API では set_range() を使わず、mode と integration_speed を設定して測定する。

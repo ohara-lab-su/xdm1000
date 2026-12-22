@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """AC 電流レンジを切り替えながら測定するためのガード付きサンプルである。
 
 電流測定は入力端子・結線・ヒューズの扱いを間違えると危険である。

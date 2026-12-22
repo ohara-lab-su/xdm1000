@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """AC 電圧の手動レンジを切り替えながら 1 回ずつ測定する。
 
 SCPI manual の CONFigure:VOLTage:AC のレンジ指定例に合わせる。
