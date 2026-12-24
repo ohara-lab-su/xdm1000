@@ -250,3 +250,4 @@ ese774_frame は device class 生成時にこれらを渡す。
 ## 作者
 
 - Kengo NAKADA
+- Koji OHARA (ohara@mat.shimane-u.ac.jp)

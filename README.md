@@ -251,3 +251,4 @@ When `config` is provided, `PORT`, `TIMEOUT`, and `BAUDRATE` must be accessible 
 ## Author
 
 - Kengo NAKADA
+- Koji OHARA (ohara@mat.shimane-u.ac.jp)
