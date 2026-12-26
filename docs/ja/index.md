@@ -7,13 +7,20 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/xdm1000/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
-OWON XDM1000/XDM1241 のPython制御、SCPI、マルチプロセス、FastAPIに関するドキュメント。
+`xdm1000` は OWON のデジタルマルチメーター XDM1000／XDM1241 を
+Python から制御する。電圧や抵抗などの測定項目とレンジを設定し、測定値を取得する。
+
+`Xdm1000Ctrl` で測定項目を選び、1回だけ測る場合は `meas()` を使う。
+時間変化を調べる場合は、測定間隔などを設定して `meas_continue()` で連続測定を開始し、
+`get_result()` で結果を読み出す。
+
+装置との通信には SCPI を用いる。測定処理を別プロセスで動かすことも、
+FastAPI サーバーを介して別の PC から操作することもできる。
 
 (setup)=
 ## インストール
 
 Python 3.7 以上で `pip install xdm1000-py` を実行します。
-0.2.11 からは `device-proxy-factory>=0.0.1` も自動で導入されます。
 
 ```{toctree}
 :maxdepth: 2
@@ -36,3 +43,7 @@ manual/implementation_notes
 
 api/index
 ```
+
+## 版別の変更点
+
+0.2.11 からは `device-proxy-factory>=0.0.1` も自動で導入されます。
