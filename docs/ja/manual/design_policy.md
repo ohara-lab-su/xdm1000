@@ -25,16 +25,20 @@
 
 ## 測定設定キャッシュ
 
-測定種別、レンジ、レートはキャッシュされる。前回設定と同じ場合は不要な `CONFigure:*` と `RATE` の再発行を避ける。`kind`、`range_value`、`rate` を省略した API では、現在キャッシュまたは既定値を使う。
+測定モードを切り替えると、前のレンジとオートレンジの記録は解除されます。
+直流電圧をオートレンジ、高速で測る場合は、モードを先に設定します。
 
-既定値は次である。
-
-```text
-kind        = voltage_dc
-range_value = AUTO
-rate        = F
+```python
+dmm.set_mode("voltage_dc")
+dmm.set_auto_range(True)
+dmm.set_integration_speed("F")
 ```
 
 ## 長時間測定
 
-長時間測定は `start_continuous_meas()` と `start_statistics_mode()` で開始する。`use_process=True` では開始要求は短時間で戻り、結果は `get_continuous_result()` または `get_statistics_result()` で取得する。`use_process=False` では同じ API 名だが、呼び出し元で測定ループを実行する。
+`set_continue_duration()` で時間、または `set_continue_count()` で点数を指定してから
+`meas_continue()` を呼びます。どちらも未設定なら `ValueError` が発生します。
+子プロセスを使う場合はジョブ ID を受け取った後も測定が続きます。
+`wait_until_done()` で完了を待ち、`get_result()` で結果を取得します。
+旧 API の `start_continuous_meas()` と `start_statistics_mode()` は現行の
+`Xdm1000Ctrl` にはありません。

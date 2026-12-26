@@ -5,22 +5,47 @@
 
 # Implementation Notes
 
-Operational caveats include rejecting configuration and measurement commands during acquisition, cooperative rather than instantaneous stop handling, and host-based timestamps. The process and direct statistics implementations differ. SCPI `RATE` terminology is inconsistent between source layers and requires verification against the instrument. `SERVER_HOST` and `SERVER_IP` also differ across configuration and clients.
-
-> **Documentation scope:** This English guide is an abridged technical companion to the complete Japanese manual. This page is a summary of the supplied Japanese document; consult the Japanese version for details and complete examples.
-
 ## Excluded controller methods
+
+Use the SCPI driver for `remote()`, `local()`, `query()` and `write()`.
 
 ## Restrictions during acquisition
 
+The controller rejects new measurements and configuration changes with
+`DeviceBusyError` before queueing them. State, results and stop requests
+remain available.
+
 ## Stopping
+
+`stop()` signals the worker event or sets the direct-mode flag. The loop
+checks it between readings. A pending serial read can delay completion.
 
 ## Continuous acquisition timestamps
 
+The host records `host_time_*` with `time.time()`. Use `read_elapsed` and
+`t_rel_*` from `time.perf_counter()` for durations and relative times.
+
 ## Statistics caveats
 
-## RATE inconsistency
+In the former statistics mode the worker queried `CALCulate:AVERage:ALL?`.
+The instrument's reset and start conditions were uncertain, so its mean
+could include samples outside the requested duration. Direct mode instead
+computed the minimum, maximum and mean of host-collected `MEAS1?` readings.
+
+## RATE and sampling interval
+
+`set_integration_speed()` converts the speed to uppercase and accepts F,
+M or S. Other values raise `ValueError`. The driver passes `set_rate()`
+values straight to `RATE`. Set the interval in seconds separately with
+`set_continue_interval()`.
 
 ## SERVER_HOST and SERVER_IP
 
+Both clients check `server_host`, then its older alias `server_ip`, then
+the configuration's `SERVER_HOST` with `SERVER_IP` as a fallback. When both
+keys appear in YAML, `Config` sets both attributes from `SERVER_HOST`.
+
 ## Configuration path resolution
+
+The constructor and `load_yaml()` resolve relative paths from the calling
+file. They use different stack depths in `inspect.stack()` to locate it.

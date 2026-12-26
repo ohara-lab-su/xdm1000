@@ -27,14 +27,20 @@ continuous 測定の時刻は装置時刻ではなく host 側時刻である。
 
 `use_process=False` の statistics mode は host 側で `MEAS1?` の値を集め、Python 側で最小・最大・平均を計算する。process 使用時と結果生成方法が異なる。
 
-## RATE 値の不一致
+## RATE と測定間隔
 
-SCPI 層の docstring では `F`、`M`、`L`、ctrl 層では `F`、`M`、`S` という表記が混在している。現状の実装は値検証を行わず、指定された `rate` をそのまま `RATE` に渡す。最終的な正規値は装置マニュアルと実機応答で確認する必要がある。
+`set_integration_speed()` は指定値を大文字にして `F`、`M`、`S` のいずれかを確認し、
+それ以外なら `ValueError` を送出します。低レベルの `set_rate()` は値をそのまま
+`RATE` に渡します。測定点の間隔は `set_continue_interval()` で秒単位で設定します。
 
 ## Config の SERVER_HOST / SERVER_IP
 
-`Config` の既定属性と YAML 例には `SERVER_HOST` がある。一方、`SyncXdm1000Client` と `AsyncXdm1000Client` は config から `SERVER_IP` を参照する。現状のコードに合わせる場合、client へは `server_ip` を明示するか、`SERVER_IP` 属性を持つ config を渡す必要がある。
+同期・非同期クライアントとも、引数の `server_host`、旧名の `server_ip` の順で
+参照します。どちらも省略したときは設定の `SERVER_HOST` を使い、旧設定の
+`SERVER_IP` も受け付けます。YAML に両方ある場合、`Config` は
+`SERVER_HOST` の値を両方の属性に設定します。
 
 ## Config のパス解決
 
-`Config` は相対 YAML パスを呼び出し元ファイル基準で解決する。コンストラクタ呼び出しと classmethod `load_yaml()` では `inspect.stack()` の depth が異なる。
+`Config` の生成時も `load_yaml()` でも、相対パスは呼び出し元ファイルの場所を基準に解決します。
+呼び出し元を取得する `inspect.stack()` の深さは両者で異なります。

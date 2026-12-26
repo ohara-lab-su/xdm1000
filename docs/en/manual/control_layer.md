@@ -67,6 +67,7 @@ set_continue_count(count)
 meas(wait=None)
 meas_continue(wait=None)
 get_result(clear=False)
+stop()
 wait_until_done(poll_interval=0.2)
 ```
 
@@ -193,10 +194,16 @@ The following APIs remain available while running:
 get_state()
 is_running()
 get_result()
+stop()
 wait_until_done()
 ```
 
 The current implementation does not provide `stop_job()`. Continuous measurement stops when `continue_duration` or `continue_count` is reached.
+
+Call `stop()` to request an early end to continuous measurement.
+The loop exits when it next checks the request. If idle, the controller
+returns `False` for both `stopping` and `running`. Call `wait_until_done()`
+before reading the final result with `get_result()`.
 
 ## Measurement Modes
 
@@ -358,6 +365,7 @@ set_continue_count
 meas
 meas_continue
 get_result
+stop
 wait_until_done
 ```
 

@@ -2,22 +2,39 @@
 
 # Design Policy
 
-The design separates SCPI commands, instrument control, long-running acquisition and FastAPI exposure. `config` values take precedence over constructor arguments for port, baud rate and timeout. In process mode the worker handles serial communication; direct mode executes in the caller process. Repeated instrument settings are cached to avoid redundant SCPI commands.
-
-> **Documentation scope:** This English guide is an abridged technical companion to the complete Japanese manual. This page is a summary of the supplied Japanese document; consult the Japanese version for details and complete examples.
+The design separates SCPI commands, instrument control, long-running acquisition and FastAPI exposure. `config` values take precedence over constructor arguments for port, baud rate and timeout. In process mode the worker handles serial communication; direct mode executes in the caller process. The controller records the current measurement settings.
 
 ## Basic principles
 
+`remote()`, `local()`, `query()` and `write()` belong to `Xdm1000Scpi`.
+`Xdm1000Ctrl` coordinates readings. The FastAPI adapter publishes selected
+controller operations through `ese774_frame`.
+
 ## Configuration precedence
+
+Both classes read `PORT`, `TIMEOUT` and `BAUDRATE` from `config` when supplied.
 
 ## Process mode
 
+With `use_process=True`, the worker owns serial I/O. With `False`, the
+measurement loop runs on the calling thread and blocks until it ends.
+
 ## Measurement-setting cache
 
-```text
-kind        = voltage_dc
-range_value = AUTO
-rate        = F
+Changing mode clears the stored range and autorange settings. Select the
+mode first. For a fast DC voltage measurement with automatic ranging, use
+
+```python
+dmm.set_mode("voltage_dc")
+dmm.set_auto_range(True)
+dmm.set_integration_speed("F")
 ```
 
 ## Long-running measurements
+
+Set a duration with `set_continue_duration()` or a sample count with
+`set_continue_count()`. Without either limit, `meas_continue()` raises
+`ValueError`. In worker mode acquisition continues after the job ID returns.
+Call `wait_until_done()` before retrieving the final data with `get_result()`.
+The former `start_continuous_meas()` and `start_statistics_mode()` methods
+are absent from the current controller.

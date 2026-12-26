@@ -58,7 +58,10 @@ from xdm1000.xdm1000_ctrl import Xdm1000Ctrl
 dmm = Xdm1000Ctrl(port="/dev/cu.usbserial-10", use_process=True)
 try:
     print(dmm.idn())
-    result = dmm.meas_voltage_dc()
+    dmm.set_mode("voltage_dc")
+    dmm.set_auto_range(True)
+    dmm.set_integration_speed("F")
+    result = dmm.meas()
     print(result)
 finally:
     dmm.close()

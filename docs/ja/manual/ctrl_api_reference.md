@@ -39,6 +39,7 @@ set_continue_count(count)
 meas(wait=None)
 meas_continue(wait=None)
 get_result(clear=False)
+stop()
 wait_until_done(poll_interval=0.2)
 ```
 
@@ -132,6 +133,12 @@ Xdm1000Ctrl(
 ### is_running()
 
 長時間測定中なら True を返す。
+
+### stop()
+
+連続測定の途中で `stop()` を呼ぶと、測定ループが次に停止要求を確認した時点で終了します。
+測定中でなければ `stopping` と `running` はともに `False` です。
+停止要求後は `wait_until_done()` で終了を待ち、`get_result()` で測定結果を読み出します。
 
 ### wait_until_done(poll_interval=0.2)
 
@@ -549,6 +556,7 @@ running 中に呼ぶと `DeviceBusyError` が送出される。
 get_state()
 is_running()
 get_result()
+stop()
 wait_until_done()
 ```
 
@@ -570,6 +578,7 @@ set_continue_count
 meas
 meas_continue
 get_result
+stop
 wait_until_done
 ```
 
