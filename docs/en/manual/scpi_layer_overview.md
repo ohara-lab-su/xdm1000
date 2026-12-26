@@ -4,9 +4,11 @@
 
 `xdm1000_scpi.py` wraps ASCII SCPI commands over a pyserial connection configured as 8-N-1 with no flow control. It implements `write`, `query`, typed query helpers, identification, reset, measurement configuration and data retrieval. It does not manage long-running acquisition or controller state. The controller's primary measurement reads `MEAS1?` via `meas_main()`.
 
-> **Documentation scope:** This English guide is an abridged technical companion to the complete Japanese manual. This page is a summary of the supplied Japanese document; consult the Japanese version for details and complete examples.
-
 ## Responsibilities
+
+Use `write()` for commands and `query()` for replies. `query_float()` and
+`query_int()` convert numeric replies. `idn()` identifies the instrument,
+`reset()` resets it and `remote()` and `local()` switch control modes.
 
 ## Serial communication
 
@@ -26,3 +28,7 @@ serial.Serial(
 ```
 
 ## Relationship with the controller
+
+`set_mode()` and `set_range()` update controller state. The controller also
+coordinates the worker, runs `meas_continue()` and stores the readings for
+`get_result()`.

@@ -37,6 +37,7 @@ set_continue_count(count)
 meas(wait=None)
 meas_continue(wait=None)
 get_result(clear=False)
+stop()
 wait_until_done(poll_interval=0.2)
 ```
 
@@ -130,6 +131,13 @@ The main keys are:
 ### is_running()
 
 Returns `True` during a long-running measurement.
+
+### stop()
+
+Call `stop()` to request an early end to continuous measurement.
+The loop exits when it next checks the request. If idle, the controller
+returns `False` for both `stopping` and `running`. Call `wait_until_done()`
+before reading the final result with `get_result()`.
 
 ### wait_until_done(poll_interval=0.2)
 
@@ -547,6 +555,7 @@ The following APIs can still be called while running:
 get_state()
 is_running()
 get_result()
+stop()
 wait_until_done()
 ```
 
@@ -568,6 +577,7 @@ set_continue_count
 meas
 meas_continue
 get_result
+stop
 wait_until_done
 ```
 

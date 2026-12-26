@@ -4,8 +4,6 @@
 
 The OWON XDM1000/XDM1241 integration separates the low-level SCPI driver, high-level instrument control, optional worker process, and FastAPI/ese774_frame transport. The controller can operate in the current process or delegate instrument I/O to a child process. The FastAPI layer publishes selected controller operations without making the controller depend on FastAPI.
 
-> **Documentation scope:** This English guide is an abridged technical companion to the complete Japanese manual. This page is a summary of the supplied Japanese document; consult the Japanese version for details and complete examples.
-
 ## File layout
 
 ```text
@@ -34,7 +32,7 @@ User code / example
 Xdm1000Ctrl
         │
         ├── use_process=False
-        │       └── Xdm1000Scpi を同一プロセスで直接使用
+        │       └── Xdm1000Scpi in the calling process
         │
         └── use_process=True
                 ├── Parent Process
@@ -58,7 +56,10 @@ from xdm1000.xdm1000_ctrl import Xdm1000Ctrl
 dmm = Xdm1000Ctrl(port="/dev/cu.usbserial-10", use_process=True)
 try:
     print(dmm.idn())
-    result = dmm.meas_voltage_dc()
+    dmm.set_mode("voltage_dc")
+    dmm.set_auto_range(True)
+    dmm.set_integration_speed("F")
+    result = dmm.meas()
     print(result)
 finally:
     dmm.close()
@@ -82,7 +83,13 @@ finally:
 
 ## FastAPI usage
 
+The server holds the controller instance. Only operations registered in
+`server_fastapi/spec.py` under `xdm1000_api_spec` are exposed over HTTP.
+
 ## Configuration
+
+Pass the YAML path to `Config`. Both the driver and controller use its
+serial settings in preference to matching constructor arguments.
 
 ```yaml
 PORT: "/dev/cu.usbserial-10"

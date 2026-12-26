@@ -1,13 +1,8 @@
 [![en](https://img.shields.io/badge/lang-en-red.svg)](https://ohara-lab-su.github.io/xdm1000/en/manual/fastapi_layer.html) [![ja](https://img.shields.io/badge/lang-ja-blue.svg)](https://ohara-lab-su.github.io/xdm1000/ja/manual/fastapi_layer.html)
 
-> **API generation warning:** The endpoint names listed on this page come from the supplied FastAPI-layer document. The [control API reference](ctrl_api_reference.md), however, identifies `set_mode()`, `meas_continue()`, and `get_result()` as the current control API and treats `start_continuous_meas()` and related names as legacy methods. **Do not assume these legacy names are currently available as FastAPI endpoints.** Check `server_fastapi/spec.py` in the actual installed version. The current implementation cannot be verified from the supplied documents alone.
-
-
 # FastAPI Exposure Layer
 
-The FastAPI adapter exposes selected `Xdm1000Ctrl` methods through `ese774_frame`. API specifications are declared in `server_fastapi/spec.py`; request/response models live in `models/common.py`, routing in `routers/xdm1000_router.py`, and synchronous/asynchronous clients in `clients/`. Raw SCPI operations are not published. **Compatibility note:** this source describes an earlier API set; consult the current control-layer reference before using method names.
-
-> **Documentation scope:** This English guide is an abridged technical companion to the complete Japanese manual. This page is a summary of the supplied Japanese document; consult the Japanese version for details and complete examples.
+The FastAPI adapter exposes selected `Xdm1000Ctrl` methods through `ese774_frame`. API specifications are declared in `server_fastapi/spec.py`; request/response models live in `models/common.py`, routing in `routers/xdm1000_router.py`, and synchronous/asynchronous clients in `clients/`. Raw SCPI operations are not published.
 
 ## Layout
 
@@ -25,39 +20,56 @@ server_fastapi/
 
 ## API specification
 
+Each `ApiSpec` in `xdm1000_api_spec` uses POST and object name `xdm1000`.
+
 ```text
 get_state
 is_running
-stop_job
-get_continuous_result
-get_statistics_result
 idn
-set_meas_mode
-meas_one_shot
+set_mode
+set_range
+set_auto_range
+set_integration_speed
+set_continue_interval
+set_continue_duration
+set_continue_count
 meas
-meas_voltage_dc
-meas_current_dc
-start_continuous_meas
-start_statistics_mode
+meas_continue
+get_result
+stop
 wait_until_done
 ```
 
 ## Request and response models
 
+The `RangeRequest` in `spec.py` accepts one of the three fields below.
+Other requests come from `models/common.py`. The response models for
+`idn` and `is_running` are `StringResponse` and `BoolResponse`. The other
+operations use `response_model=None`.
+
 ```text
-MeasModeRequest(kind, range_value="AUTO", rate="F")
-MeasOneShotRequest(kind, range_value="AUTO", rate="F", settle=0.0)
-MeasRequest(kind="voltage_dc", range_value="AUTO", rate="F", settle=0.0)
-MeasSimpleRequest(range_value="AUTO", rate="F")
-ContinuousMeasRequest(kind, duration, range_value="AUTO", rate="F", interval=0.0, settle=0.0)
-StatisticsModeRequest(kind, duration, range_value="AUTO", rate="F", settle=0.0)
+ModeRequest(mode)
+RangeRequest(value=None, index=None, range_value=None)
+AutoRangeRequest(enabled)
+IntegrationSpeedRequest(speed)
+ContinueIntervalRequest(interval)
+ContinueDurationRequest(duration=None)
+ContinueCountRequest(count=None)
+WaitRequest(wait=None)
 ClearRequest(clear=False)
 WaitUntilDoneRequest(poll_interval=0.2)
 ```
 
 ## Router
 
+`Xdm1000Router` passes the device instance, API specification, logger
+and log level to `DeviceRouter`.
+
 ## Clients
+
+`SyncXdm1000Client` and `AsyncXdm1000Client` use the same specification.
+Supply `base_url` or a host and port. If omitted, the clients read
+`SERVER_HOST` (formerly `SERVER_IP`) and `SERVER_PORT` from `config`.
 
 ## Excluded APIs
 
@@ -68,6 +80,6 @@ write
 query
 query_float
 query_int
-raw SCPI 操作
+raw SCPI commands
 _reset_scpi_internal
 ```
