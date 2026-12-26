@@ -62,13 +62,13 @@ WaitUntilDoneRequest(poll_interval=0.2)
 
 ## Router
 
-`Xdm1000Router` passes the device instance, API specification, logger
-and log level to `DeviceRouter`.
+`Xdm1000Router` passes `device_instance`, `api_spec`, `logger` and `log_level` to `DeviceRouter`.
 
 ## Clients
 
 `SyncXdm1000Client` and `AsyncXdm1000Client` use the same specification.
-Supply `base_url` or a host and port. If omitted, the clients read
+Supply `base_url` or `server_host` and `server_port`. The older `server_ip`
+argument is used when `server_host` is absent. For missing values the clients read
 `SERVER_HOST` (formerly `SERVER_IP`) and `SERVER_PORT` from `config`.
 
 ## Excluded APIs
